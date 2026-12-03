@@ -112,7 +112,7 @@ defmodule Bonfire.WordPress.API do
 
   defp total_pages(_), do: 1
 
-  defp normalise(post, site) do
+  defp normalise(post, _site) do
     html = get_in(post, ["content", "rendered"])
 
     %{

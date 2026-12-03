@@ -8,8 +8,6 @@ defmodule Bonfire.WordPress.RuntimeConfig do
   Sets runtime configuration for the extension (typically by reading ENV variables).
   """
   def config do
-    import Config
-
     # config :bonfire_wordpress,
     #   modularity: System.get_env("ENABLE_bonfire_wordpress") || :disabled
   end

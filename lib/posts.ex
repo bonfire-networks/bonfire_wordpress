@@ -3,7 +3,6 @@ defmodule Bonfire.WordPress.Posts do
   Importing WordPress posts, wherever they come from: an export file (`Bonfire.WordPress.Import.WXR`), and later the site's REST API or a ping from it. Each source turns what it has into a normalised post and calls `import_post/2`, as Ghost's sync, webhooks and embed all go through `Bonfire.Ghost.EmbedHelper.import_article/2`.
   """
   import Untangle
-  require Bonfire.Common.Config
   alias Bonfire.Classify.Routing
 
   @typedoc """
@@ -217,7 +216,13 @@ defmodule Bonfire.WordPress.Posts do
 
   # An edit on the site, brought in by a sync: the post's title and body become the site's, prepared as an import prepares them, by the post's creator here (who can edit it, whoever the site now names as its author), and the post is placed where its categories now say, as when it was imported (topics found, never made). A post whose title and body already read as the site's isn't edited, so no Update federates for nothing. Its media become the site's when they changed there (eg. a new featured image).
   defp update_post(%{link: link} = post, opts) do
-    with {:ok, %{id: id}} <- Bonfire.Federate.ActivityPub.Peered.get_by_uri(link),
+    with {:ok, %{id: id}} <-
+           Bonfire.Common.Utils.maybe_apply(
+             Bonfire.Federate.ActivityPub.Peered,
+             :get_by_uri,
+             [link],
+             fallback_return: {:error, :not_found}
+           ),
          %Bonfire.Data.Social.PostContent{} = current <-
            Bonfire.WordPress.repo().get(Bonfire.Data.Social.PostContent, id),
          %Bonfire.Data.Social.Created{creator_id: creator_id} <-
