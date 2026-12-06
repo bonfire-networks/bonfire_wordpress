@@ -15,7 +15,6 @@ defmodule Bonfire.WordPress.DataCase do
   """
 
   use ExUnit.CaseTemplate
-  import Bonfire.WordPress
 
   using do
     quote do

@@ -36,8 +36,6 @@ defmodule Bonfire.WordPress.ConnCase do
   end
 
   setup tags do
-    import Bonfire.WordPress
-
     Bonfire.Common.Test.Interactive.setup_test_repo(tags)
 
     {:ok, []}

@@ -167,6 +167,8 @@ defmodule Bonfire.WordPress.Posts do
     importer = opts[:current_user]
 
     with {:ok, author} <- author(post[:author], importer, opts[:site]) do
+      # settings: joining a group for them and publishing both read their settings
+      author = Bonfire.WordPress.repo().maybe_preload(author, :settings)
       {html, embeds} = body_players(post)
 
       # the importer's own posts go only where they can post themselves, unless they manage the group or moderate the instance (see `Routing.may_join_to_post?/2`)
@@ -227,7 +229,9 @@ defmodule Bonfire.WordPress.Posts do
            Bonfire.WordPress.repo().get(Bonfire.Data.Social.PostContent, id),
          %Bonfire.Data.Social.Created{creator_id: creator_id} <-
            Bonfire.WordPress.repo().get(Bonfire.Data.Social.Created, id),
-         {:ok, creator} <- Bonfire.Me.Users.by_id(creator_id) do
+         {:ok, creator} <- Bonfire.Me.Users.by_id(creator_id),
+         # settings: `PostContents.maybe_prepare_contents/4` reads the creator's settings
+         creator = Bonfire.WordPress.repo().maybe_preload(creator, :settings) do
       # the site publishes it, so a post hidden when it was gone from there shows again (as Ghost's sync does on every update)
       Bonfire.Posts.restore_imported(id)
 
