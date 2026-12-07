@@ -1,0 +1,320 @@
+#: lib/import/wxr.ex:316
+#, elixir-autogen, elixir-format
+msgid "%{count} already had an account here"
+msgid_plural "%{count} already had an account here"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/import/wxr.ex:286
+#, elixir-autogen, elixir-format
+msgid "%{count} already imported"
+msgid_plural "%{count} already imported"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/import/wxr.ex:341
+#, elixir-autogen, elixir-format
+msgid "%{count} created"
+msgid_plural "%{count} created"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/import/wxr.ex:345
+#, elixir-autogen, elixir-format
+msgid "%{count} not created, no permission to make topics in the group"
+msgid_plural "%{count} not created, no permission to make topics in the group"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/import/wxr.ex:275
+#, elixir-autogen, elixir-format
+msgid "%{count} to update"
+msgid_plural "%{count} to update"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/import/wxr.ex:310
+#, elixir-autogen, elixir-format
+msgid "%{count} user created"
+msgid_plural "%{count} users created"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sync.ex:224
+#, elixir-autogen, elixir-format
+msgid "%{stored} stored, %{count} not stored:"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:82
+#, elixir-autogen, elixir-format
+msgid "Add this address to the site's Settings > Writing, under Update Services, so it tells this instance when a post is published or edited."
+msgstr ""
+
+#: lib/web/components/settings_live.sface:6
+#, elixir-autogen, elixir-format
+msgid "Admins only"
+msgstr ""
+
+#: lib/import/wxr.ex:327
+#, elixir-autogen, elixir-format
+msgid "Authors"
+msgstr ""
+
+#: lib/sync.ex:164
+#, elixir-autogen, elixir-format
+msgid "Checking for posts removed from WordPress"
+msgstr ""
+
+#: lib/import/wxr.ex:239
+#, elixir-autogen, elixir-format
+msgid "Create a user for each author (%{new} new, %{existing} existing accounts)"
+msgstr ""
+
+#: lib/import/wxr.ex:362
+#, elixir-autogen, elixir-format
+msgid "Deleted posts"
+msgstr ""
+
+#: lib/import/wxr.ex:358
+#, elixir-autogen, elixir-format
+msgid "Drafts"
+msgstr ""
+
+#: lib/sync.ex:163
+#, elixir-autogen, elixir-format
+msgid "Fetching changes from WordPress"
+msgstr ""
+
+#: lib/import/wxr.ex:332
+#, elixir-autogen, elixir-format
+msgid "Group"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:38
+#, elixir-autogen, elixir-format
+msgid "ID of the user whose import the site is. New posts from the site come in as this user."
+msgstr ""
+
+#: lib/web/components/settings_live.sface:37
+#, elixir-autogen, elixir-format
+msgid "Import as"
+msgstr ""
+
+#: lib/integration.ex:11
+#: lib/integration.ex:11
+#, elixir-autogen, elixir-format
+msgid "Import content from a WordPress site"
+msgstr ""
+
+#: lib/import/wxr.ex:45
+#, elixir-autogen, elixir-format
+msgid "Importing WordPress post"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:116
+#, elixir-autogen, elixir-format
+msgid "It runs in the background: its progress, and any file it couldn't find, show in the background jobs. Run it again once missing files are added."
+msgstr ""
+
+#: lib/web/components/settings_live.sface:76
+#, elixir-autogen, elixir-format
+msgid "Last sync"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:77
+#, elixir-autogen, elixir-format
+msgid "Never"
+msgstr ""
+
+#: lib/web/components/settings_live.ex:48
+#, elixir-autogen, elixir-format
+msgid "No group"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:48
+#, elixir-autogen, elixir-format
+msgid "No user set: posts from the site aren't imported."
+msgstr ""
+
+#: lib/import/wxr.ex:217
+#, elixir-autogen, elixir-format
+msgid "Nothing to import in it"
+msgstr ""
+
+#: lib/import/wxr.ex:223
+#, elixir-autogen, elixir-format
+msgid "Pages"
+msgstr ""
+
+#: lib/import/wxr.ex:226
+#, elixir-autogen, elixir-format
+msgid "Pages aren't imported yet"
+msgstr ""
+
+#: lib/import/wxr.ex:363
+#, elixir-autogen, elixir-format
+msgid "Password-protected posts"
+msgstr ""
+
+#: lib/import/wxr.ex:359
+#, elixir-autogen, elixir-format
+msgid "Pending posts"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:81
+#, elixir-autogen, elixir-format
+msgid "Ping address"
+msgstr ""
+
+#: lib/web/components/settings_live.ex:60
+#, elixir-autogen, elixir-format
+msgid "Please give the path of the copied uploads folder"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:59
+#: lib/web/components/settings_live.sface:60
+#, elixir-autogen, elixir-format
+msgid "Post into group"
+msgstr ""
+
+#: lib/import/wxr.ex:205
+#: lib/import/wxr.ex:214
+#: lib/import/wxr.ex:274
+#: lib/import/wxr.ex:284
+#, elixir-autogen, elixir-format
+msgid "Posts"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:45
+#, elixir-autogen, elixir-format
+msgid "Posts come in as"
+msgstr ""
+
+#: lib/import/wxr.ex:360
+#, elixir-autogen, elixir-format
+msgid "Private posts"
+msgstr ""
+
+#: lib/import/wxr.ex:361
+#, elixir-autogen, elixir-format
+msgid "Scheduled posts"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:14
+#, elixir-autogen, elixir-format
+msgid "Site"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:23
+#, elixir-autogen, elixir-format
+msgid "Site address"
+msgstr ""
+
+#: lib/web/components/settings_live.ex:70
+#, elixir-autogen, elixir-format
+msgid "Started storing the site's media: see the background jobs for its progress"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:114
+#, elixir-autogen, elixir-format
+msgid "Store"
+msgstr ""
+
+#: lib/sync.ex:165
+#, elixir-autogen, elixir-format
+msgid "Storing the WordPress site's media here"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:93
+#, elixir-autogen, elixir-format
+msgid "Takeover: store the site's media here"
+msgstr ""
+
+#: lib/web/components/settings_live.ex:11
+#: lib/web/components/settings_live.ex:11
+#: lib/web/components/settings_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "The WordPress site this instance keeps in sync"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:24
+#, elixir-autogen, elixir-format
+msgid "The WordPress site this instance keeps in sync. Importing a site's export file as an admin sets it, if none is set yet."
+msgstr ""
+
+#: lib/web/components/settings_live.sface:61
+#, elixir-autogen, elixir-format
+msgid "The site's posts go into this group, each into the topic named after its first category, created on import if missing."
+msgstr ""
+
+#: lib/web/components/settings_live.sface:103
+#, elixir-autogen, elixir-format
+msgid "The site's wp-content/uploads folder, copied to this server. Each image, audio or other file the imported posts show is stored here, images resized as uploads are. Once all of them are, the posts show them from here rather than from the site, and the copied folder can be removed."
+msgstr ""
+
+#: lib/import/wxr.ex:355
+#, elixir-autogen, elixir-format
+msgid "Topics"
+msgstr ""
+
+#: lib/import/wxr.ex:258
+#, elixir-autogen, elixir-format
+msgid "Update the %{count} post already imported with the site's version (edits made here are lost)"
+msgid_plural "Update the %{count} posts already imported with the site's version (edits made here are lost)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/web/components/settings_live.sface:102
+#, elixir-autogen, elixir-format
+msgid "Uploads folder"
+msgstr ""
+
+#: lib/web/components/settings_live.ex:9
+#, elixir-autogen, elixir-format
+msgid "WordPress"
+msgstr ""
+
+#: lib/import/wxr.ex:35
+#, elixir-autogen, elixir-format
+msgid "WordPress export (XML)"
+msgstr ""
+
+#: lib/integration.ex:9
+#, elixir-autogen, elixir-format
+msgid "WordPress integration"
+msgstr ""
+
+#: lib/sync.ex:159
+#, elixir-autogen, elixir-format
+msgid "WordPress media takeover"
+msgstr ""
+
+#: lib/import/wxr.ex:41
+#, elixir-autogen, elixir-format
+msgid "WordPress post"
+msgstr ""
+
+#: lib/sync.ex:158
+#, elixir-autogen, elixir-format
+msgid "WordPress removals check"
+msgstr ""
+
+#: lib/sync.ex:157
+#, elixir-autogen, elixir-format
+msgid "WordPress sync"
+msgstr ""
+
+#: lib/web/components/settings_live.sface:7
+#, elixir-autogen, elixir-format
+msgid "You need permission to manage this instance to view the WordPress settings."
+msgstr ""
+
+#: lib/import/wxr.ex:332
+#, elixir-autogen, elixir-format
+msgid "posts not put in it, no permission to post there"
+msgstr ""
+
+#: lib/import/wxr.ex:295
+#, elixir-autogen, elixir-format
+msgid "skipping %{count}"
+msgstr ""
