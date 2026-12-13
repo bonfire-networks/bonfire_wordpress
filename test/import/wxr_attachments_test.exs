@@ -191,7 +191,9 @@ defmodule Bonfire.WordPress.Import.WXRAttachmentsTest do
 
   test "the post shows each image once, in place", %{conn: conn} do
     %{id: id} = imported("large")
-    image = "#{@uploads}/2021/02/dup-640x480.png"
+    # the post shows the upload by its `/files/redir` URL, which redirects to where the file is
+    dup = Enum.find(media_of(id), &(&1.path =~ "dup-640x480"))
+    image = marker(dup)
 
     html =
       conn
