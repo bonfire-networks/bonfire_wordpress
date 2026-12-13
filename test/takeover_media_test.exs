@@ -8,6 +8,7 @@ defmodule Bonfire.WordPress.Takeover.MediaTest do
 
   import Phoenix.ConnTest
   import Plug.Conn, only: [get_resp_header: 2]
+  import PhoenixTest, only: [visit: 2, unwrap: 2]
   import Bonfire.Me.Fake
   import Ecto.Query, only: [from: 2]
   require Bonfire.Common.Config
@@ -93,6 +94,58 @@ defmodule Bonfire.WordPress.Takeover.MediaTest do
       assert location(conn) =~ media.file.id
       refute location(conn) =~ "blog.example.local"
     end
+  end
+
+  defp count(html, text), do: length(String.split(html, text)) - 1
+
+  # the page of a post as a guest sees it, and what is in its `inline_media` wrappers
+  defp page_and_inline(post_id) do
+    visit(build_conn(), "/post/#{post_id}")
+    |> unwrap(fn view ->
+      html = Phoenix.LiveViewTest.render(view)
+      send(self(), {:rendered, html})
+      html
+    end)
+
+    assert_received {:rendered, page}
+
+    inline =
+      page
+      |> LazyHTML.from_document()
+      |> LazyHTML.query("[data-role=inline_media]")
+      |> LazyHTML.to_html()
+
+    {page, inline}
+  end
+
+  test "an imported post still shows its images in place, once, after the takeover",
+       %{key: key, original: original, uploads: uploads, me: me} do
+    {:ok, post} =
+      Bonfire.Posts.publish(
+        current_user: me,
+        post_attrs: %{
+          post_content: %{html_body: "Intro\n\n![](#{marker(key, original)})\n\nmore"},
+          uploaded_media: [original]
+        },
+        boundary: "public"
+      )
+
+    id = original.file.id
+
+    # control: the key is still a lookup, the image is in place
+    assert Files.redir_storages()[key] == :lookup
+    {page, inline} = page_and_inline(Bonfire.Common.Enums.id(post))
+    assert count(inline, id) > 0
+    assert count(page, id) == count(inline, id)
+
+    copy_upload(uploads, "2018/12/a.png")
+    copy_upload(uploads, "2019/01/b.png")
+    assert {:ok, %{stored: 2, not_stored: []}} = Takeover.Media.run(@site, uploads)
+    assert Files.redir_storages()[key] == {:alias, Files.default_storage_name()}
+
+    {page, inline} = page_and_inline(Bonfire.Common.Enums.id(post))
+    assert count(inline, id) > 0
+    assert count(page, id) == count(inline, id)
   end
 
   test "a file missing from the folder is reported, the others are stored, and the site's key stays a lookup until a run stores it",
