@@ -111,13 +111,11 @@ defmodule Bonfire.WordPress.SyncTest do
     post
     |> Bonfire.Common.Repo.preload([files: :media], force: true)
     |> Map.get(:files)
-    |> Enum.map(& &1.media)
+    # the cover flag is on the link row: put it on the media it points to
+    |> Enum.map(&%{&1.media | primary_image: &1.primary_image})
   end
 
-  # media metadata is stored as JSON, so read back with string keys
-  defp primary_image?(%{metadata: metadata}) when is_map(metadata),
-    do: (metadata["primary_image"] || metadata[:primary_image]) == true
-
+  defp primary_image?(%{primary_image: true}), do: true
   defp primary_image?(_), do: false
 
   test "a synced post's featured image is attached as its primary image, at its address on the site, with its alt text" do

@@ -177,7 +177,8 @@ defmodule Bonfire.WordPress.SyncUpdateTest do
     post
     |> Bonfire.Common.Repo.preload([files: :media], force: true)
     |> Map.get(:files)
-    |> Map.new(&{&1.media.path, &1.media})
+    # the cover flag is on the link row: put it on the media it points to
+    |> Map.new(&{&1.media.path, %{&1.media | primary_image: &1.primary_image}})
   end
 
   # the site may change a post's featured image or podcast file without touching its text
@@ -201,9 +202,7 @@ defmodule Bonfire.WordPress.SyncUpdateTest do
     media = media_of(link)
     assert Map.keys(media) |> Enum.sort() == Enum.sort([@new_cover, @new_episode])
 
-    assert (media[@new_cover].metadata["primary_image"] ||
-              media[@new_cover].metadata[:primary_image]) ==
-             true
+    assert media[@new_cover].primary_image == true
   end
 
   # the control for the test above: the same media sent again are kept, not made again

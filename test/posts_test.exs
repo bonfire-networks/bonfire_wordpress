@@ -205,10 +205,11 @@ defmodule Bonfire.WordPress.PostsTest do
       imported
       |> Repo.preload([files: :media], force: true)
       |> Map.get(:files)
-      |> Map.new(&{&1.media.path, &1.media})
+      # the cover flag is on the link row: put it on the media it points to
+      |> Map.new(&{&1.media.path, %{&1.media | primary_image: &1.primary_image}})
 
     assert %{} = cover = media[image]
-    assert (cover.metadata["primary_image"] || cover.metadata[:primary_image]) == true
+    assert cover.primary_image == true
     assert Bonfire.Files.Media.media_alt(cover, false) == "The cover"
 
     assert %{media_type: media_type} = media[audio]

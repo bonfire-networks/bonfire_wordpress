@@ -119,7 +119,8 @@ defmodule Bonfire.WordPress.Import.WXRAttachmentsTest do
     post
     |> Repo.preload([files: :media], force: true)
     |> Map.get(:files)
-    |> Enum.map(& &1.media)
+    # the cover flag is on the link row: put it on the media it points to
+    |> Enum.map(&%{&1.media | primary_image: &1.primary_image})
   end
 
   defp marker(media),
@@ -252,7 +253,7 @@ defmodule Bonfire.WordPress.Import.WXRAttachmentsTest do
       %{id: id, body: body} = imported("featured")
 
       assert [cover] = media_of(id)
-      assert cover.metadata["primary_image"] == true
+      assert cover.primary_image == true
       assert cover.metadata["alt"] == "A featured cover"
       assert cover.metadata["label"] == "The featured one"
       # its description only repeats its title
